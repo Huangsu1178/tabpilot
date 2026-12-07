@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TabPilot</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <div>
+            <h1>TabPilot</h1>
+            <p class="subtitle">规则 + 云端大模型标签整理</p>
+          </div>
+        </div>
+        <button id="openOptionsBtn" class="icon-btn" title="打开设置">⚙ 设置</button>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">全部标签</span>
+          <strong id="statTotal" class="stat-value">-</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">未分组</span>
+          <strong id="statUngrouped" class="stat-value accent">-</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">分组 / 已折叠</span>
+          <strong id="statGroups" class="stat-value">-</strong>
+        </div>
+      </section>
+
+      <div id="apiWarning" class="banner warning hidden">
+        <span>尚未配置云端大模型 API Key，AI 功能暂不可用。</span>
+        <button id="goConfigureBtn" class="link-btn">去配置 →</button>
+      </div>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>一键整理</h2>
+          <label class="scope-switch">
+            <input type="checkbox" id="scopeAllCheckbox" />
+            <span>重排全部标签</span>
+          </label>
+        </div>
+
+        <div class="primary-actions">
+          <button id="aiOrganizeBtn" class="btn btn-primary">
+            ✦ AI 智能分组并折叠
+          </button>
+          <button id="aiPreviewBtn" class="btn btn-secondary" title="先预览 AI 给出的分组与名称，再决定是否应用">
+            预览
+          </button>
+        </div>
+
+        <div class="secondary-actions">
+          <button id="ruleOrganizeBtn" class="btn btn-ghost">按本地规则分组</button>
+          <button id="renameUnnamedBtn" class="btn btn-ghost">AI 命名未命名组</button>
+        </div>
+      </section>
+
+      <section id="previewSection" class="card preview-card hidden">
+        <div class="section-head">
+          <h2>AI 分组预览</h2>
+          <span id="previewMeta" class="muted"></span>
+        </div>
+        <div id="previewList" class="preview-list"></div>
+        <div class="preview-actions">
+          <button id="applyPreviewBtn" class="btn btn-primary">确认应用</button>
+          <button id="cancelPreviewBtn" class="btn btn-ghost">取消</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>折叠与展开</h2>
+        <div class="collapse-grid">
+          <button id="collapseOthersBtn" class="btn btn-ghost">折叠其他组</button>
+          <button id="collapseAllBtn" class="btn btn-ghost">折叠全部</button>
+          <button id="expandAllBtn" class="btn btn-ghost">展开全部</button>
+        </div>
+      </section>
+
+      <section class="card toggles">
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">切组自动折叠其他组</div>
+            <div class="toggle-desc">保持标签栏只展开当前在看的组</div>
+          </div>
+          <input type="checkbox" id="toggleAutoCollapse" />
+        </label>
+        <label class="toggle-row">
+          <div>
+            <div class="toggle-title">打开网页自动按规则归组</div>
+            <div class="toggle-desc">高频网站零消耗秒归组</div>
+          </div>
+          <input type="checkbox" id="toggleAutoRule" />
+        </label>
+      </section>
+
+      <div id="statusToast" class="toast hidden"></div>
+
+      <footer class="footer">
+        <span class="shortcut-hint">快捷键：⌥⇧G 整理 · ⌥⇧C 折叠其他组</span>
+      </footer>
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

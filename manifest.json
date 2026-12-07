@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "TabPilot — Smart Tab Grouping & Auto-Collapse",
+  "short_name": "TabPilot",
+  "version": "1.0.0",
+  "description": "Hybrid local rules + cloud LLM tab organizer that groups, renames, and auto-collapses Chrome tab groups.",
+  "homepage_url": "https://github.com/Huangsu1178/tabpilot",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "TabPilot 智能标签管理",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "ai-organize": {
+      "suggested_key": {
+        "default": "Alt+Shift+G",
+        "mac": "Alt+Shift+G"
+      },
+      "description": "规则 + AI 一键智能分组并折叠非活动组"
+    },
+    "collapse-others": {
+      "suggested_key": {
+        "default": "Alt+Shift+C",
+        "mac": "Alt+Shift+C"
+      },
+      "description": "一键折叠除当前组外的其他分组"
+    },
+    "rule-organize": {
+      "suggested_key": {
+        "default": "Alt+Shift+R",
+        "mac": "Alt+Shift+R"
+      },
+      "description": "仅按本地规则快速分组"
+    }
+  }
+}
